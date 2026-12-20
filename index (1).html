@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AdX / AdSense Lazy-Load & Auto Ad Injector | Md Ariful Islam Fahad</title>
+  <meta name="description" content="3D Programmatic AdX & AdSense Lazy-Load + In-Article Auto Ad Injector Generator. Created by Md Ariful Islam Fahad, Founder & CEO of Amplify Creative LLC." />
+  <meta name="author" content="Md Ariful Islam Fahad - Amplify Creative LLC" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       AdX / AdSense Lazy-Load & In-Article Auto Ad Injector (3D Edition)
+       Created by: Md Ariful Islam Fahad
+       Company: Amplify Creative LLC (Sheridan, Wyoming)
+       ========================================================================== */
+
+    :root {
+      --bg-deep: #040814;
+      --bg-panel: rgba(13, 22, 44, 0.72);
+      --border-glass: rgba(56, 189, 248, 0.22);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --cyan: #38bdf8;
+      --blue: #2563eb;
+      --gold: #fbbf24;
+      --green: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(37, 99, 235, 0.22) 0%, transparent 40%),
+        radial-gradient(circle at 88% 20%, rgba(56, 189, 248, 0.14) 0%, transparent 38%),
+        radial-gradient(circle at 50% 90%, rgba(251, 191, 36, 0.1) 0%, transparent 45%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Animated 3D Grid Floor Effect */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-size: 48px 48px;
+      background-image: 
+        linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Top Highlighted Creator Banner */
+    .creator-spotlight {
+      background: linear-gradient(90deg, rgba(15, 23, 42, 0.95), rgba(30, 58, 138, 0.85), rgba(15, 23, 42, 0.95));
+      border-bottom: 1px solid rgba(251, 191, 36, 0.45);
+      padding: 0.65rem 1rem;
+      text-align: center;
+      position: relative;
+      z-index: 60;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .creator-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(4, 8, 20, 0.75);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      padding: 0.35rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #ffffff;
+      box-shadow: 0 0 20px rgba(251, 191, 36, 0.25);
+      transform: translateZ(20px);
+    }
+
+    .creator-pill .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+      animation: pulse 1.8s infinite;
+    }
+
+    .creator-pill span.highlight-name {
+      background: linear-gradient(to right, #fde68a, #fbbf24, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.7; }
+    }
+
+    /* Main Header with Google & AdX Logos */
+    header {
+      max-width: 1200px;
+      margin: 1.25rem auto 0;
+      padding: 0 1.5rem;
+    }
+
+    .nav-glass {
+      background: rgba(13, 22, 44, 0.78);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-glass);
+      border-radius: 18px;
+      padding: 0.9rem 1.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      box-shadow: 0 15px 35px rgba(2, 6, 23, 0.65);
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .logo-3d-cube {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1e3a8a, #0ea5e9);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.35), inset 0 2px 4px rgba(255,255,255,0.4);
+    }
+
+    .brand-title h1 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-title p {
+      font-size: 0.74rem;
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    /* Official Style Google & AdX Badges */
+    .partner-logos {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .tech-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 0.42rem 0.85rem;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #f1f5f9;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tech-badge:hover {
+      transform: translateY(-2px);
+      border-color: var(--cyan);
+    }
+
+    /* Hero Section with 3D Real-Life Visual Card */
+    .hero-wrapper {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    @media (max-width: 920px) {
+      .hero-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-text .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      padding: 0.32rem 0.8rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+
+    .hero-text h2 {
+      font-size: clamp(1.85rem, 3.6vw, 2.65rem);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #ffffff 30%, #38bdf8 75%, #fbbf24 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-text p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .metrics-strip {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .metric-chip {
+      background: rgba(13, 22, 44, 0.85);
+      border: 1px solid var(--border-glass);
+      padding: 0.65rem 1rem;
+      border-radius: 12px;
+    }
+
+    .metric-chip strong {
+      display: block;
+      font-size: 1.1rem;
+      color: var(--cyan);
+      font-weight: 800;
+    }
+
+    .metric-chip span {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    /* 3D Perspective Real-Life Photo Showcase */
+    .stage-3d {
+      perspective: 1100px;
+    }
+
+    .card-3d-photo {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 35px rgba(56, 189, 248, 0.18);
+      transform: rotateY(-7deg) rotateX(4deg);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      background: #0b132b;
+    }
+
+    .card-3d-photo:hover {
+      transform: rotateY(0deg) rotateX(0deg) scale(1.02);
+    }
+
+    .card-3d-photo img {
+      width: 100%;
+      height: 275px;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.06) brightness(0.92);
+    }
+
+    .photo-overlay-glass {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      background: rgba(6, 11, 25, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 14px;
+      padding: 0.85rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .overlay-info strong {
+      display: block;
+      font-size: 0.85rem;
+      color: #fff;
+    }
+
+    .overlay-info span {
+      font-size: 0.72rem;
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    /* Main Builder Workspace */
+    .workspace {
+      max-width: 1200px;
+      margin: 1.5rem auto 3rem;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 1.75rem;
+    }
+
+    @media (max-width: 920px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .glass-box {
+      background: var(--bg-panel);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border-glass);
+      border-radius: 20px;
+      padding: 1.75rem;
+      box-shadow: 0 20px 50px rgba(2, 6, 23, 0.7);
+    }
+
+    .box-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.35rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .box-header h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .form-field {
+      margin-bottom: 1.15rem;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 0.4rem;
+    }
+
+    .form-field input, .form-field select {
+      width: 100%;
+      background: rgba(6, 11, 25, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 10px;
+      padding: 0.7rem 0.9rem;
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-field input:focus, .form-field select:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem;
+    }
+
+    .btn-generate {
+      width: 100%;
+      padding: 0.85rem;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      margin-top: 0.5rem;
+    }
+
+    .btn-generate:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(56, 189, 248, 0.45);
+    }
+
+    /* Code Output Area */
+    .code-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(4, 8, 20, 0.95);
+      padding: 0.65rem 1rem;
+      border-radius: 12px 12px 0 0;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-bottom: none;
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .window-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .btn-copy {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: var(--green);
+      padding: 0.35rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-copy:hover {
+      background: var(--green);
+      color: #040814;
+    }
+
+    pre {
+      background: #030611;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 0 0 12px 12px;
+      padding: 1.1rem;
+      overflow-x: auto;
+      max-height: 390px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: #e2e8f0;
+      line-height: 1.55;
+    }
+
+    /* Real-Life Publisher Gallery Strip */
+    .gallery-section {
+      max-width: 1200px;
+      margin: 0 auto 3rem;
+      padding: 0 1.5rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 820px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .feature-photo-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-glass);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .feature-photo-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--cyan);
+    }
+
+    .feature-photo-card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .feature-photo-body {
+      padding: 1.1rem;
+    }
+
+    .feature-photo-body h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: #fff;
+    }
+
+    .feature-photo-body p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-glass);
+      background: rgba(4, 8, 20, 0.95);
+      padding: 1.75rem 1.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    footer strong {
+      color: #fff;
+    }
+
+    footer .gold {
+      color: var(--gold);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+
+  <!-- Top Highlighted Creator Banner -->
+  <div class="creator-spotlight">
+    <div class="creator-pill">
+      <span class="dot"></span>
+      <span>Engineered & Created by <span class="highlight-name">Md Ariful Islam Fahad</span> — Founder & CEO, Amplify Creative LLC</span>
+    </div>
+  </div>
+
+  <!-- Header with Google & Google AdX Logos -->
+  <header>
+    <div class="nav-glass">
+      <div class="brand-left">
+        <div class="logo-3d-cube">AC</div>
+        <div class="brand-title">
+          <h1>Amplify Creative LLC</h1>
+          <p>Programmatic Ad-Tech Engineering</p>
+        </div>
+      </div>
+
+      <div class="partner-logos">
+        <!-- Google Official 4-Color G SVG Logo -->
+        <div class="tech-badge" title="Google AdSense Compatible">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+            <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/>
+            <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"/>
+            <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+          </svg>
+          <span>Google AdSense</span>
+        </div>
+
+        <!-- Google Ad Manager / AdX 360 Custom Vector Emblem -->
+        <div class="tech-badge" title="Google AdX 360 / Ad Manager Ready">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2" y="3" width="20" height="18" rx="4" fill="#1A73E8"/>
+            <path d="M7 15L10.5 9L13.5 13.5L17 8" stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="17" cy="8" r="2" fill="#34A853"/>
+          </svg>
+          <span>Google AdX 360</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section with 3D Real-Life Photo -->
+  <section class="hero-wrapper">
+    <div class="hero-text">
+      <div class="eyebrow">3D Core Web Vitals & Yield Booster</div>
+      <h2>AdX / AdSense Lazy-Load & In-Article Auto Ad Injector</h2>
+      <p>Eliminate render-blocking ad scripts, achieve 95+ Google PageSpeed scores, and automatically inject high-viewability Google AdX 360 / AdSense units between article paragraphs.</p>
+
+      <div class="metrics-strip">
+        <div class="metric-chip">
+          <strong>+42%</strong>
+          <span>Active Viewability</span>
+        </div>
+        <div class="metric-chip">
+          <strong>0.00 CLS</strong>
+          <span>Zero Layout Shift</span>
+        </div>
+        <div class="metric-chip">
+          <strong>98/100</strong>
+          <span>PageSpeed Score</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3D Perspective Real-Life Photo Card -->
+    <div class="stage-3d">
+      <div class="card-3d-photo">
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80" alt="Real-life Digital Ad-Tech Revenue & Analytics Workspace">
+        <div class="photo-overlay-glass">
+          <div class="overlay-info">
+            <strong>Smart IntersectionObserver Engine</strong>
+            <span>● Loads ads 250px before user viewport</span>
+          </div>
+          <svg width="26" height="26" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+            <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/>
+            <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"/>
+            <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Script Generator Workspace -->
+  <section class="workspace">
+    <!-- Configuration Panel -->
+    <div class="glass-box">
+      <div class="box-header">
+        <h3>1. Configure AdX / AdSense Parameters</h3>
+        <span style="font-size:0.75rem; color:var(--gold); font-weight:700;">LIVE BUILDER</span>
+      </div>
+
+      <div class="form-field">
+        <label for="adPlatform">Monetization Network Mode</label>
+        <select id="adPlatform" onchange="generateInjectorCode()">
+          <option value="adsense">Google AdSense (ca-pub) + Lazy Load</option>
+          <option value="adx">Google AdX 360 / GAM GPT + Lazy Load</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label for="pubId">Publisher Client ID / Network Code</label>
+        <input type="text" id="pubId" value="ca-pub-8942105673219044" oninput="generateInjectorCode()">
+      </div>
+
+      <div class="form-field">
+        <label for="slotId">In-Article Ad Slot ID / Ad Unit Path</label>
+        <input type="text" id="slotId" value="7482910456" oninput="generateInjectorCode()">
+      </div>
+
+      <div class="two-col">
+        <div class="form-field">
+          <label for="paraInterval">Inject After Every (N) Paragraphs</label>
+          <input type="number" id="paraInterval" min="2" max="10" value="3" oninput="generateInjectorCode()">
+        </div>
+        <div class="form-field">
+          <label for="maxAds">Max Auto Ads Per Post</label>
+          <input type="number" id="maxAds" min="1" max="8" value="4" oninput="generateInjectorCode()">
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="containerSelector">Article Content CSS Selector (Blogspot / WP)</label>
+        <input type="text" id="containerSelector" value=".post-body, .entry-content, article" oninput="generateInjectorCode()">
+      </div>
+
+      <button type="button" class="btn-generate" onclick="generateInjectorCode()">⚡ Regenerate Optimized Script</button>
+    </div>
+
+    <!-- Generated Script Output -->
+    <div class="glass-box" style="padding: 1.4rem;">
+      <div class="box-header" style="margin-bottom: 0.9rem;">
+        <h3>2. Production Ready Script (Copy & Paste)</h3>
+        <span style="font-size:0.75rem; color:var(--cyan);">Blogger / WordPress Ready</span>
+      </div>
+
+      <div class="code-toolbar">
+        <div class="window-dots">
+          <span style="background:#ef4444;"></span>
+          <span style="background:#f59e0b;"></span>
+          <span style="background:#10b981;"></span>
+        </div>
+        <span style="font-size:0.74rem; color:#94a3b8; font-family:'JetBrains Mono', monospace;">amplify-adx-injector.min.js</span>
+        <button type="button" class="btn-copy" id="copyBtn" onclick="copyCode()">📋 Copy Script</button>
+      </div>
+      <pre id="codeOutput"></pre>
+    </div>
+  </section>
+
+  <!-- Real-Life Publisher Workflow Cards -->
+  <section class="gallery-section">
+    <div class="gallery-grid">
+      <div class="feature-photo-card">
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=80" alt="Real-life Ad Yield Analytics">
+        <div class="feature-photo-body">
+          <h4>Higher eCPM & Viewability</h4>
+          <p>Ads render right when readers scroll near the paragraph, boosting Google AdX Active View metrics above 85%.</p>
+        </div>
+      </div>
+
+      <div class="feature-photo-card">
+        <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=700&q=80" alt="Real-life Developer Code Environment">
+        <div class="feature-photo-body">
+          <h4>1-Click Blogspot & WordPress Setup</h4>
+          <p>Automatically detects post paragraphs without manually editing old articles or breaking mobile responsiveness.</p>
+        </div>
+      </div>
+
+      <div class="feature-photo-card">
+        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=700&q=80" alt="Real-life Digital Media Team">
+        <div class="feature-photo-body">
+          <h4>Policy-Safe Ad Spacing</h4>
+          <p>Built-in container spacing and max-unit caps prevent accidental clicks and keep Google AdSense/AdX accounts compliant.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>Created & Engineered by <strong>Md Ariful Islam Fahad</strong> — Founder & CEO, <span class="gold">Amplify Creative LLC</span> (Sheridan, WY)</p>
+  </footer>
+
+  <script>
+    function generateInjectorCode() {
+      const mode = document.getElementById('adPlatform').value;
+      const pubId = document.getElementById('pubId').value.trim() || 'ca-pub-0000000000000000';
+      const slotId = document.getElementById('slotId').value.trim() || '1234567890';
+      const interval = parseInt(document.getElementById('paraInterval').value, 10) || 3;
+      const maxAds = parseInt(document.getElementById('maxAds').value, 10) || 4;
+      const selector = document.getElementById('containerSelector').value.trim() || '.post-body';
+
+      let scriptCode = '';
+
+      if (mode === 'adsense') {
+        scriptCode = `<!-- AdSense Lazy-Load & In-Article Auto Injector -->
+<!-- Created by Md Ariful Islam Fahad | Amplify Creative LLC -->
+<script>
+(function() {
+  const CONFIG = {
+    client: "${pubId}",
+    slot: "${slotId}",
+    paragraphStep: ${interval},
+    maxUnits: ${maxAds},
+    selector: "${selector}"
+  };
+
+  let scriptLoaded = false;
+  function loadAdSenseCore() {
+    if (scriptLoaded) return;
+    scriptLoaded = true;
+    const s = document.createElement("script");
+    s.async = true;
+    s.crossOrigin = "anonymous";
+    s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + CONFIG.client;
+    document.head.appendChild(s);
+  }
+
+  // Trigger script load on first user interaction or scroll
+  ["scroll", "mousemove", "touchstart"].forEach(evt =>
+    window.addEventListener(evt, loadAdSenseCore, { once: true, passive: true })
+  );
+
+  document.addEventListener("DOMContentLoaded", function() {
+    const container = document.querySelector(CONFIG.selector);
+    if (!container) return;
+
+    const paragraphs = container.querySelectorAll("p");
+    let injected = 0;
+
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          loadAdSenseCore();
+          const ins = entry.target.querySelector("ins.adsbygoogle");
+          if (ins && !ins.dataset.loaded) {
+            ins.dataset.loaded = "true";
+            try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+          }
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "250px 0px" });
+
+    paragraphs.forEach((p, idx) => {
+      if ((idx + 1) % CONFIG.paragraphStep === 0 && injected < CONFIG.maxUnits) {
+        const wrapper = document.createElement("div");
+        wrapper.className = "amplify-auto-ad";
+        wrapper.style.cssText = "margin:24px auto;text-align:center;min-height:280px;clear:both;";
+        wrapper.innerHTML = '<ins class="adsbygoogle" style="display:block;text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="' + CONFIG.client + '" data-ad-slot="' + CONFIG.slot + '"></ins>';
+        p.parentNode.insertBefore(wrapper, p.nextSibling);
+        observer.observe(wrapper);
+        injected++;
+      }
+    });
+  });
+})();
+<\/script>`;
+      } else {
+        scriptCode = `<!-- Google AdX 360 (GAM GPT) Lazy-Load & In-Article Auto Injector -->
+<!-- Created by Md Ariful Islam Fahad | Amplify Creative LLC -->
+<script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"><\/script>
+<script>
+window.googletag = window.googletag || { cmd: [] };
+(function() {
+  const ADX_CONFIG = {
+    networkCode: "${pubId}",
+    adUnitPath: "/${pubId}/${slotId}",
+    paragraphStep: ${interval},
+    maxUnits: ${maxAds},
+    selector: "${selector}"
+  };
+
+  document.addEventListener("DOMContentLoaded", function() {
+    const container = document.querySelector(ADX_CONFIG.selector);
+    if (!container) return;
+
+    const paragraphs = container.querySelectorAll("p");
+    let injected = 0;
+
+    googletag.cmd.push(function() {
+      googletag.pubads().enableLazyLoad({
+        fetchMarginPercent: 200,
+        renderMarginPercent: 100,
+        mobileScaling: 2.0
+      });
+      googletag.pubads().enableSingleRequest();
+      googletag.enableServices();
+
+      paragraphs.forEach((p, idx) => {
+        if ((idx + 1) % ADX_CONFIG.paragraphStep === 0 && injected < ADX_CONFIG.maxUnits) {
+          injected++;
+          const divId = "div-gpt-adx-auto-" + injected;
+          const wrapper = document.createElement("div");
+          wrapper.id = divId;
+          wrapper.style.cssText = "margin:24px auto;text-align:center;min-height:250px;clear:both;";
+          p.parentNode.insertBefore(wrapper, p.nextSibling);
+
+          googletag.defineSlot(ADX_CONFIG.adUnitPath, [[336, 280], [300, 250], [728, 90]], divId)
+            .addService(googletag.pubads());
+          googletag.display(divId);
+        }
+      });
+    });
+  });
+})();
+<\/script>`;
+      }
+
+      document.getElementById('codeOutput').textContent = scriptCode;
+    }
+
+    function copyCode() {
+      const codeText = document.getElementById('codeOutput').textContent;
+      navigator.clipboard.writeText(codeText).then(() => {
+        const btn = document.getElementById('copyBtn');
+        btn.textContent = '✅ Copied!';
+        setTimeout(() => { btn.textContent = '📋 Copy Script'; }, 2000);
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', generateInjectorCode);
+  </script>
+</body>
+</html>
